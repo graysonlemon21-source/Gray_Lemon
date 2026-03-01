@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NopeFlix</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: black;
+    padding: 15px 30px;
+    font-size: 28px;
+    font-weight: bold;
+    color: red;
+}
+
+.row {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 15px;
+}
+
+.movie {
+    min-width: 300px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.movie:hover {
+    transform: scale(1.08);
+}
+
+iframe {
+    width: 100%;
+    height: 170px;
+    border-radius: 8px;
+}
+
+#playerOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+    z-index: 1000;
+}
+
+#playerOverlay iframe {
+    width: 100%;
+    height: 100%;
+}
+
+#closeBtn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+</style>
+</head>
+
+<body>
+
+<header>NopeFlix</header>
+
+<h2 style="padding-left:20px;">Free Movies</h2>
+
+<div class="row">
+    <div class="movie" onclick="playMovie('https://www.youtube.com/embed/5ZbT6nWmH3Y')">
+        <iframe src="https://www.youtube.com/embed/5ZbT6nWmH3Y" allowfullscreen></iframe>
+    </div>
+
+    <div class="movie" onclick="playMovie('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+    </div>
+</div>
+
+<div id="playerOverlay">
+    <div id="closeBtn" onclick="closePlayer()">✕</div>
+    <iframe id="mainPlayer" src="" allowfullscreen></iframe>
+</div>
+
+<div style="padding:20px;">
+    <input type="text" id="textInput" placeholder="Make NopeFlix speak..." style="width:60%; padding:10px;">
+    <button onclick="speakText()" style="padding:10px;">Speak</button>
+</div>
+
+<script>
+function playMovie(url) {
+    document.getElementById("mainPlayer").src = url + "?autoplay=1";
+    document.getElementById("playerOverlay").style.display = "block";
+    speakAuto("Now playing your selected movie.");
+}
+
+function closePlayer() {
+    document.getElementById("mainPlayer").src = "";
+    document.getElementById("playerOverlay").style.display = "none";
+}
+
+function speakText() {
+    const text = document.getElementById("textInput").value;
+    speakAuto(text);
+}
+
+function speakAuto(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.rate = 0.9;
+    speech.pitch = 0.8;
+    window.speechSynthesis.speak(speech);
+}
+
+window.onload = function() {
+    speakAuto("Welcome to NopeFlix. Choose wisely.");
+}
+</script>
+
+</body>
+</html>
